@@ -57,6 +57,23 @@ class TaobaoScraper(BaseScraper):
         self.page.goto(url, wait_until="domcontentloaded", timeout=60000)
         time.sleep(get_random_wait(self.config.taobao.PAGE_LOAD_WAIT))
         
+        # [NEW] 检查是否被滑块 (TMD机制) 拦截
+        if "_____tmd_____" in self.page.url or "sec.taobao.com" in self.page.url or self.page.locator("#baxia-dialog, iframe[src*='baxia']").count() > 0:
+            self.logger.error("❌ [拦截警告] 检测到淘宝的滑块验证 (TMD风控)！")
+            if self.config.common.HEADLESS:
+                self.logger.error("👉 当前处于【无头模式(Headless)】，无法显示滑块供您操作。")
+                self.logger.error("💡 解决方案：请在 Dashboard 中取消勾选【开启无头模式】，重新运行并在弹出的浏览器内手动滑动验证块！")
+                raise Exception("遭遇淘宝滑块验证，无法在无头模式下继续")
+            else:
+                self.logger.warning("👉 请立即在弹出的浏览器窗口中【手动完成滑块验证】！(等待 60 秒)")
+                try:
+                    # 等待滑块消失且评价标签出现
+                    self.page.wait_for_selector("div[class*='tabDetailItemTitle--'], .rc-tabs-tab-btn", state="visible", timeout=60000)
+                    self.logger.info("✓ 感谢配合，已检测到您手动通过了验证，继续抓取...")
+                    time.sleep(2)  # 给页面一点渲染时间
+                except:
+                    raise Exception("等待用户手动滑动验证超时")
+        
         # 点击"用户评价"标签
         try:
             review_tab = self.page.get_by_text("用户评价", exact=False).first

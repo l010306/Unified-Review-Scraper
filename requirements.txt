@@ -5,3 +5,4 @@ pandas
 tqdm
 webdriver-manager
 openpyxl
+streamlit

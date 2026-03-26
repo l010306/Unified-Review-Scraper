@@ -36,6 +36,7 @@ class TaobaoConfig(BaseConfig):
     """淘宝/天猫特定配置"""
     AUTH_FILE = BaseConfig.BASE_DIR / "auth.json"
     BROWSER_TYPE = "chromium"
+    DEFAULT_TARGET_URL = "https://item.taobao.com/item.htm?id=595843522639"
     
     # 等待时间（毫秒）
     LOGIN_TIMEOUT = 60000
@@ -72,7 +73,7 @@ class TaobaoConfig(BaseConfig):
 
 class OliveYoungConfig(BaseConfig):
     """Olive Young 特定配置"""
-    TARGET_URL = 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000238634'
+    DEFAULT_TARGET_URL = 'https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000238634'
     DEFAULT_TARGET_COUNT = 20
     SORT_MODE = 'low_score' # 'default', 'low_score'
     

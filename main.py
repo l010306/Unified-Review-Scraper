@@ -42,7 +42,7 @@ def main():
             scraper.run(url=url, target_count=args.count)
 
         elif args.site == "oliveyoung":
-            url = args.url or Config.oliveyoung.TARGET_URL
+            url = args.url or Config.oliveyoung.DEFAULT_TARGET_URL
             scraper = OliveYoungScraper(output_name=args.output)
             scraper.run(url=url, target_count=args.count)
 

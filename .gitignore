@@ -1,0 +1,11 @@
+auth.json
+data/
+logs/
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+venv/
+node_modules/
+.idea/
+.vscode/
